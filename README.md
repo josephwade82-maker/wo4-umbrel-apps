@@ -91,6 +91,17 @@ because the client closed the connection; they were not memory or GPU errors.
 The 4096 context has enough headroom. System RAM is the tighter side. Lower
 `OLLAMA_CONTEXT_LENGTH` to 3072 or 2048 if free RAM drops below about 1 GB.
 
+### Busy-apps stress test
+
+A 3076-token run finished with no truncation and no out-of-memory error while
+an extra 1.5 GiB of RAM was held busy on the WO4. About 0.93 GiB of system RAM
+stayed free, and about 5 GB of GPU memory stayed free. Generation stayed at
+about 6.9 tokens per second.
+
+With other apps busy, system RAM is the tight side. Lower
+`OLLAMA_CONTEXT_LENGTH` to 3072 if you keep extra apps busy; 4096 is still
+safe when the machine has no extra load.
+
 ## Check
 
 The upstream linter passes for this app:
