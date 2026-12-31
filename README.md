@@ -58,7 +58,9 @@ After a new commit, run `git push forgejo main` again.
 4. Open the WO4 App Store and install `Ollama (WO4)`.
 
 The store does not use the official Ollama app data. Download models again
-after you install it.
+after you install it. An app update or reinstall can also clear the Ollama
+(WO4) app data. If the logs show `total blobs: 0`, run `ollama pull qwen3:4b`
+again after the update.
 
 ## Test the GPU
 
