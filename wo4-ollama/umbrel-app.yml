@@ -5,7 +5,7 @@ storage:
 name: Ollama (WO4)
 tagline: Ollama tuned for the PELADN WO4 (Ryzen 5 5600H, Vega 7, 8 GB VRAM)
 category: ai
-version: "0.40.28"
+version: "0.40.29"
 port: 11435
 icon: https://raw.githubusercontent.com/getumbrel/umbrel-apps-gallery/master/ollama/icon.svg
 description: >-
@@ -28,10 +28,10 @@ description: >-
 
 
   Other apps on your Umbrel can reach this app at
-  http://wo4-ollama_ollama_1:11434 with no login. From other devices, use
-  http://umbrel.local:11435 or your Umbrel's IP address on port 11435.
-  Umbrel asks you to sign in before it connects. Port 11435 is used so this
-  app can run beside the official Ollama app.
+  http://wo4-ollama_ollama_1:11434. From other devices, use
+  http://umbrel.local:11435 or your Umbrel's IP address on port 11435. Port
+  11435 has no login, so keep it on your local network only. Port 11435 is
+  used so this app can run beside the official Ollama app.
 backupIgnore:
   - data/*
 developer: Ollama
@@ -52,14 +52,13 @@ dependencies: []
 permissions:
   - GPU
 releaseNotes: >-
-  WO4 build 0.40.28 of Ollama 0.40.26.
+  WO4 build 0.40.29 of Ollama 0.40.26.
 
 
-  Changes in 0.40.28:
-    - Turns on Umbrel login for port 11435. Other devices must sign in to
-      Umbrel before they can use the API. Apps on Umbrel still use
-      http://wo4-ollama_ollama_1:11434 with no login.
-    - Replaces OLLAMA_ORIGINS=* with the Umbrel host URLs. Add your own Umbrel
+  Changes in 0.40.29:
+    - Turns off Umbrel login on port 11435 so API clients and apps can keep a
+      connection open. Keep port 11435 on your local network only.
+    - Keeps OLLAMA_ORIGINS limited to the Umbrel host URLs. Add your own Umbrel
       URL in App Settings if you use a different host name or IP address.
 
 

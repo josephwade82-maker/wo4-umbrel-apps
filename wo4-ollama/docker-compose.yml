@@ -6,9 +6,9 @@ services:
       # Format: <app-id>_<docker-service-name>_1
       APP_HOST: wo4-ollama_ollama_1
       APP_PORT: 11434
-      # Umbrel requires an Umbrel sign-in on port 11435. Other apps on Umbrel
-      # still reach http://wo4-ollama_ollama_1:11434 with no login.
-      PROXY_AUTH_ADD: "true"
+      # Umbrel login is off on port 11435 so API clients can stay connected.
+      # Other apps on Umbrel reach http://wo4-ollama_ollama_1:11434.
+      PROXY_AUTH_ADD: "false"
 
   ollama:
     image: ollama/ollama:0.40.26@sha256:668c3d617fb5909328accbb74eb435e2fde5573a6b8227636c6d90fa0abf52b5
