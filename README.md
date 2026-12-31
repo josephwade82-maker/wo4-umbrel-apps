@@ -14,8 +14,10 @@ The WO4 has an AMD Ryzen 5 5600H with a Vega 7 iGPU. The BIOS splits the
   The folder and the app name are `Ollama (WO4)`.
 - The GPU runs through Vulkan: `OLLAMA_VULKAN=1` and `OLLAMA_IGPU_ENABLE=1`.
 - Memory limits for the 8 GB / 8 GB split:
-  `OLLAMA_CONTEXT_LENGTH=4096`, `OLLAMA_MAX_LOADED_MODELS=1`,
+  `OLLAMA_CONTEXT_LENGTH=3072`, `OLLAMA_MAX_LOADED_MODELS=1`,
   `OLLAMA_NUM_PARALLEL=1`, `OLLAMA_KEEP_ALIVE=10m`.
+- Version `0.40.26-wo4.1` lowers the context from 4096 to 3072 tokens after
+  the busy-apps stress test.
 - `APP_HOST` and `exports.sh` use the new app ID and service name.
 - Manifest port `11435` instead of `11434`. The upstream linter rejects two
   apps with the same manifest port, and this leaves room for the official
@@ -71,11 +73,13 @@ the app has the GPU permission.
 Ollama (WO4) 0.40.26 was tested on the PELADN WO4 (Ryzen 5 5600H, Vega 7,
 8 GB system RAM and 8 GB UMA VRAM). qwen3:4b (Q4_K_M) loaded all 37/37 layers
 on Vulkan0 (AMD Radeon Graphics, RADV RENOIR) with a 4096 token context and
-about 3 GB of GPU memory.
+about 3 GB of GPU memory. Tests below ran at 4096 context; the app now sets
+3072.
 
 ### Live memory snapshot
 
-Snapshot taken while qwen3:4b was loaded at 4096 context:
+Snapshot taken while qwen3:4b was loaded at 4096 context (before the change
+to 3072):
 
 - System RAM: 7.65 GiB total, 5.26 GiB used, 2.39 GiB free (31%).
 - Ollama (WO4) RAM: 1.78 GiB.
@@ -88,8 +92,9 @@ A longer prompt test generated 3372 tokens (3610 tokens total, not truncated) in
 7m40s on the GPU at about 7.3 tokens per second. Two requests returned HTTP 500
 because the client closed the connection; they were not memory or GPU errors.
 
-The 4096 context has enough headroom. System RAM is the tighter side. Lower
-`OLLAMA_CONTEXT_LENGTH` to 3072 or 2048 if free RAM drops below about 1 GB.
+The 4096 context had enough headroom. System RAM is the tighter side, so the
+app now uses 3072 to keep more RAM free. Lower `OLLAMA_CONTEXT_LENGTH` to 2048
+if free RAM drops below about 1 GB.
 
 ### Busy-apps stress test
 
@@ -98,9 +103,8 @@ an extra 1.5 GiB of RAM was held busy on the WO4. About 0.93 GiB of system RAM
 stayed free, and about 5 GB of GPU memory stayed free. Generation stayed at
 about 6.9 tokens per second.
 
-With other apps busy, system RAM is the tight side. Lower
-`OLLAMA_CONTEXT_LENGTH` to 3072 if you keep extra apps busy; 4096 is still
-safe when the machine has no extra load.
+With other apps busy, system RAM is the tight side. Because of this test, the
+app now sets `OLLAMA_CONTEXT_LENGTH=3072`.
 
 ## Check
 
