@@ -101,6 +101,26 @@ Use port `11434`, not `11435`. Port `11434` is Ollama's port inside
 Umbrel's container network. Port `11435` is only the browser port.
 `wo4-ollama_ollama_1` is the Ollama (WO4) container name.
 
+## Use MCP tools in n8n
+
+Ollama does not connect to MCP servers itself. n8n connects to the MCP server,
+and Ollama runs the model.
+
+1. Add an AI Agent node to the workflow.
+2. Connect the Ollama Chat Model node to the Agent, and pick `qwen3:4b`.
+3. Connect the MCP Client Tool node to the Agent. Set the MCP server address
+   or command there.
+4. Tell the Agent in its instructions when to use each tool.
+
+The app uses a 3072 token context. Tool descriptions and tool results use
+that space, so keep tool output small:
+
+- Return only the fields or lines the model needs.
+- Limit lists to a few items and shorten long text to a summary.
+- Add one or two tools per Agent. More tools use more tokens.
+- For large results, keep the data in n8n and give the Agent a short
+  reference or summary.
+
 ## Tested on the WO4
 
 Ollama (WO4) 0.40.26 and 0.40.27 were tested on the PELADN WO4 (Ryzen 5
