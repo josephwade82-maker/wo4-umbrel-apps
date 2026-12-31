@@ -88,6 +88,19 @@ show these lines:
 If the logs show CPU use instead, check that `OLLAMA_VULKAN=1` is set and that
 the app has the GPU permission.
 
+## Connect n8n
+
+n8n runs in a container and cannot find `umbrel.local`. In n8n, open the
+Ollama credential and set the Base URL to:
+
+```
+http://wo4-ollama_ollama_1:11434
+```
+
+Use port `11434`, not `11435`. Port `11434` is Ollama's port inside
+Umbrel's container network. Port `11435` is only the browser port.
+`wo4-ollama_ollama_1` is the Ollama (WO4) container name.
+
 ## Tested on the WO4
 
 Ollama (WO4) 0.40.26 and 0.40.27 were tested on the PELADN WO4 (Ryzen 5
