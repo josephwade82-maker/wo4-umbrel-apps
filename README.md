@@ -66,6 +66,13 @@ show these lines:
 If the logs show CPU use instead, check that `OLLAMA_VULKAN=1` is set and that
 the app has the GPU permission.
 
+## Tested on the WO4
+
+Ollama (WO4) 0.40.26 was tested on the PELADN WO4 (Ryzen 5 5600H, Vega 7,
+8 GB system RAM and 8 GB UMA VRAM). qwen3:4b (Q4_K_M) loaded all 37/37 layers
+on Vulkan0 (AMD Radeon Graphics, RADV RENOIR) with a 4096 token context and
+about 3 GB of GPU memory.
+
 ## Check
 
 The upstream linter passes for this app:
