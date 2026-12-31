@@ -1,0 +1,68 @@
+manifestVersion: 1
+id: wo4-ollama
+storage:
+  dataRoot: data
+name: Ollama (WO4)
+tagline: Ollama tuned for the PELADN WO4 (Ryzen 5 5600H, Vega 7, 8 GB VRAM)
+category: ai
+version: "0.40.26"
+port: 11435
+icon: https://raw.githubusercontent.com/getumbrel/umbrel-apps-gallery/master/ollama/icon.svg
+description: >-
+  Ollama runs local AI models (LLMs) on your own hardware. This copy of the
+  Umbrel Ollama app is tuned for the PELADN WO4 with an AMD Ryzen 5 5600H and
+  a Vega 7 integrated GPU. The 16 GB of RAM is split into 8 GB system RAM and
+  8 GB UMA VRAM.
+
+
+  This copy uses the Vulkan backend on the integrated GPU. It loads one model
+  at a time and serves one request at a time. The context length is 4096
+  tokens. These settings fit the shared 8 GB of VRAM and 8 GB of system RAM.
+  You can change them in the app settings.
+
+
+  Use the official Ollama app shown as Ollama in the App Store if you want the
+  default settings. Ollama has no chat screen of its own. Install Open WebUI to
+  chat with your models, or use the umbrelOS terminal with a command such as
+  ollama run qwen3:4b.
+
+
+  Other apps on your Umbrel can reach this app at
+  http://wo4-ollama_ollama_1:11434. From other devices, use
+  http://umbrel.local:11435 or your Umbrel's IP address on port 11435. Port
+  11435 is used so this app can run beside the official Ollama app.
+backupIgnore:
+  - data/*
+developer: Ollama
+website: https://ollama.com/
+submitter: al-lac
+submission: https://github.com/getumbrel/umbrel-apps/pull/2114
+repo: https://github.com/ollama/ollama
+support: https://github.com/ollama/ollama/issues
+gallery:
+  - 1.webp
+  - 2.webp
+  - 3.webp
+  - 4.webp
+  - 5.webp
+defaultUsername: ""
+defaultPassword: ""
+dependencies: []
+permissions:
+  - GPU
+releaseNotes: >-
+  WO4 build of Ollama 0.40.26.
+
+
+  Changes from the official Umbrel Ollama app:
+    - Sets OLLAMA_VULKAN=1 and OLLAMA_IGPU_ENABLE=1 for the Vega 7 integrated GPU.
+    - Sets OLLAMA_CONTEXT_LENGTH=4096, OLLAMA_MAX_LOADED_MODELS=1,
+      OLLAMA_NUM_PARALLEL=1 and OLLAMA_KEEP_ALIVE=10m for 8 GB VRAM and 8 GB system RAM.
+    - Sets the app ID to wo4-ollama so the app can live in the WO4 community app store.
+
+
+  Upstream release notes: Muse Glimmer 1.0 and 1.5 call tools more reliably.
+  Long replies stream faster in apps that use the OpenAI-compatible Responses
+  API. Chats using /v1/chat/completions no longer fail when a previous tool
+  call has empty arguments.
+path: ""
