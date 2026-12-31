@@ -16,13 +16,19 @@ The WO4 has an AMD Ryzen 5 5600H with a Vega 7 iGPU. The BIOS splits the
 - Memory limits for the 8 GB / 8 GB split:
   `OLLAMA_CONTEXT_LENGTH=3072`, `OLLAMA_MAX_LOADED_MODELS=1`,
   `OLLAMA_NUM_PARALLEL=1`, `OLLAMA_KEEP_ALIVE=10m`.
-- Version `0.40.27` (the WO4 build on Ollama 0.40.26) lowers the context from
-  4096 to 3072 tokens after the busy-apps stress test.
+- Version `0.40.28` (the WO4 build on Ollama 0.40.26) turns on Umbrel app
+  proxy login and limits `OLLAMA_ORIGINS`. Version `0.40.27` lowered the
+  context from 4096 to 3072 tokens after the busy-apps stress test.
 - `APP_HOST` and `exports.sh` use the new app ID and service name.
 - Manifest port `11435` instead of `11434`. The upstream linter rejects two
   apps with the same manifest port, and this leaves room for the official
   Ollama app. Other apps inside Umbrel still use
   `http://wo4-ollama_ollama_1:11434`.
+- `PROXY_AUTH_ADD` is `true` in `app_proxy`, so Umbrel login is on for port
+  11435. Other devices must sign in to Umbrel before they can use the API.
+- `OLLAMA_ORIGINS` no longer uses `*`. It lists only the Umbrel host URLs
+  (`http://umbrel.local:11435` and `http://192.168.100.59:11435`) and
+  localhost.
 - The entrypoint from the official app is removed; the Vulkan settings are
   always on.
 
@@ -67,6 +73,23 @@ The startup log line `total blobs: 0` is from Ollama's unused-blob cleanup.
 It does not mean the models are gone. Run `ollama list` to check the models,
 and run `ollama pull qwen3:4b` only if the model is missing. Uninstalling the
 app, or a reinstall that deletes app data, removes the models.
+
+## Access from other devices
+
+Other apps on Umbrel reach Ollama (WO4) at
+`http://wo4-ollama_ollama_1:11434` with no login. This is the URL to use in
+n8n and other apps on the same Umbrel.
+
+Port `11435` is for other devices on your network. Umbrel app proxy login is
+on by default, so Umbrel asks you to sign in before it connects to Ollama.
+This stops other devices from using the API without a password. You can
+change the login setting in the Ollama (WO4) app settings. If you turn it off,
+any device on your network can use the API without a password.
+
+`OLLAMA_ORIGINS` allows browser requests only from the Umbrel host, not from
+websites on other devices. If your Umbrel uses a different host name or IP
+address, add its URL (for example `http://umbrel.local:11435`) to
+`OLLAMA_ORIGINS` in the Ollama (WO4) app settings.
 
 ## Test the GPU
 
@@ -151,7 +174,7 @@ to 3072):
 - Ollama (WO4) RAM: 1.78 GiB.
 - CPU temperature: 57.6 C.
 - GPU memory in use: about 3.0 GB (2.38 GB model + 576 MiB KV cache + buffers).
-  In an 8 GB UMA this leaves about 5 GB free.
+  In an 8 GB UMA this leaves about 6 GB free.
 - No out-of-memory errors and no CPU fallback in the logs.
 
 A longer prompt test generated 3372 tokens (3610 tokens total, not truncated) in
