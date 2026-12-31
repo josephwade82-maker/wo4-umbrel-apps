@@ -174,7 +174,7 @@ to 3072):
 - Ollama (WO4) RAM: 1.78 GiB.
 - CPU temperature: 57.6 C.
 - GPU memory in use: about 3.0 GB (2.38 GB model + 576 MiB KV cache + buffers).
-  In an 8 GB UMA this leaves about 6 GB free.
+  In an 8 GB UMA this leaves about 5 GB free.
 - No out-of-memory errors and no CPU fallback in the logs.
 
 A longer prompt test generated 3372 tokens (3610 tokens total, not truncated) in
