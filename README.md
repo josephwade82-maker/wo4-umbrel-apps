@@ -58,9 +58,15 @@ After a new commit, run `git push forgejo main` again.
 4. Open the WO4 App Store and install `Ollama (WO4)`.
 
 The store does not use the official Ollama app data. Download models again
-after you install it. An app update or reinstall can also clear the Ollama
-(WO4) app data. If the logs show `total blobs: 0`, run `ollama pull qwen3:4b`
-again after the update.
+after you install it.
+
+An app update keeps the Ollama (WO4) app data, including models. After the
+0.40.27 update, the qwen3:4b file stayed on disk (about 2.3 GiB) and
+`ollama pull qwen3:4b` finished in under a second with nothing to download.
+The startup log line `total blobs: 0` is from Ollama's unused-blob cleanup.
+It does not mean the models are gone. Run `ollama list` to check the models,
+and run `ollama pull qwen3:4b` only if the model is missing. Uninstalling the
+app, or a reinstall that deletes app data, removes the models.
 
 ## Test the GPU
 
