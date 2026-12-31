@@ -73,6 +73,24 @@ Ollama (WO4) 0.40.26 was tested on the PELADN WO4 (Ryzen 5 5600H, Vega 7,
 on Vulkan0 (AMD Radeon Graphics, RADV RENOIR) with a 4096 token context and
 about 3 GB of GPU memory.
 
+### Live memory snapshot
+
+Snapshot taken while qwen3:4b was loaded at 4096 context:
+
+- System RAM: 7.65 GiB total, 5.26 GiB used, 2.39 GiB free (31%).
+- Ollama (WO4) RAM: 1.78 GiB.
+- CPU temperature: 57.6 C.
+- GPU memory in use: about 3.0 GB (2.38 GB model + 576 MiB KV cache + buffers).
+  In an 8 GB UMA this leaves about 5 GB free.
+- No out-of-memory errors and no CPU fallback in the logs.
+
+A longer prompt test generated 3372 tokens (3610 tokens total, not truncated) in
+7m40s on the GPU at about 7.3 tokens per second. Two requests returned HTTP 500
+because the client closed the connection; they were not memory or GPU errors.
+
+The 4096 context has enough headroom. System RAM is the tighter side. Lower
+`OLLAMA_CONTEXT_LENGTH` to 3072 or 2048 if free RAM drops below about 1 GB.
+
 ## Check
 
 The upstream linter passes for this app:
