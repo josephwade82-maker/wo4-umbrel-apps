@@ -16,8 +16,8 @@ The WO4 has an AMD Ryzen 5 5600H with a Vega 7 iGPU. The BIOS splits the
 - Memory limits for the 8 GB / 8 GB split:
   `OLLAMA_CONTEXT_LENGTH=3072`, `OLLAMA_MAX_LOADED_MODELS=1`,
   `OLLAMA_NUM_PARALLEL=1`, `OLLAMA_KEEP_ALIVE=10m`.
-- Version `0.40.26-wo4.1` lowers the context from 4096 to 3072 tokens after
-  the busy-apps stress test.
+- Version `0.40.27` (the WO4 build on Ollama 0.40.26) lowers the context from
+  4096 to 3072 tokens after the busy-apps stress test.
 - `APP_HOST` and `exports.sh` use the new app ID and service name.
 - Manifest port `11435` instead of `11434`. The upstream linter rejects two
   apps with the same manifest port, and this leaves room for the official

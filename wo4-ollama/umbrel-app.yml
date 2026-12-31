@@ -5,7 +5,7 @@ storage:
 name: Ollama (WO4)
 tagline: Ollama tuned for the PELADN WO4 (Ryzen 5 5600H, Vega 7, 8 GB VRAM)
 category: ai
-version: "0.40.26-wo4.1"
+version: "0.40.27"
 port: 11435
 icon: https://raw.githubusercontent.com/getumbrel/umbrel-apps-gallery/master/ollama/icon.svg
 description: >-
@@ -51,7 +51,7 @@ dependencies: []
 permissions:
   - GPU
 releaseNotes: >-
-  WO4 build 0.40.26-wo4.1 of Ollama 0.40.26.
+  WO4 build 0.40.27 of Ollama 0.40.26.
 
 
   Changes from the official Umbrel Ollama app:
