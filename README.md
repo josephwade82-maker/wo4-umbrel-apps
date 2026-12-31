@@ -30,19 +30,31 @@ The WO4 has an AMD Ryzen 5 5600H with a Vega 7 iGPU. The BIOS splits the
 
 GitHub: https://github.com/josephwade82-maker/wo4-umbrel-apps
 
-To copy it to Forgejo, create an empty repo there and push:
+## Push to Forgejo
+
+1. In Forgejo, create an empty repository named `wo4-umbrel-apps`. Do not add
+   a README or a license.
+2. On a machine that can reach Forgejo, clone the GitHub repo and push it:
 
 ```sh
+git clone https://github.com/josephwade82-maker/wo4-umbrel-apps.git
 cd wo4-umbrel-apps
 git remote add forgejo http://umbrel.local:3000/<your-user>/wo4-umbrel-apps.git
 git push forgejo main
 ```
 
+For a private Forgejo repo, enter your Forgejo user name and a token when Git
+asks for a password. Do not save the token in the repo.
+
+After a new commit, run `git push forgejo main` again.
+
 ## Add the store to Umbrel
 
 1. Open Umbrel.
 2. Go to App Store > Community App Stores (the three dots menu).
-3. Add the repository URL: `https://github.com/josephwade82-maker/wo4-umbrel-apps`.
+3. Add the repository URL:
+   - GitHub: `https://github.com/josephwade82-maker/wo4-umbrel-apps`
+   - Forgejo: `http://umbrel.local:3000/<your-user>/wo4-umbrel-apps`
 4. Open the WO4 App Store and install `Ollama (WO4)`.
 
 The store does not use the official Ollama app data. Download models again
