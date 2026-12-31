@@ -46,6 +46,26 @@ git push forgejo main
 The store does not use the official Ollama app data. Download models again
 after you install it.
 
+## Test the GPU
+
+In the Umbrel terminal (Settings > Advanced settings > Terminal), select
+Ollama (WO4), then run:
+
+```sh
+ollama pull qwen3:4b
+ollama run qwen3:4b "Say hello in exactly five words."
+ollama ps
+```
+
+`ollama ps` should show `100% GPU` in the PROCESSOR column. The app logs should
+show these lines:
+
+- `using device Vulkan0 (AMD Radeon Graphics (RADV RENOIR))`
+- `offloaded 37/37 layers to GPU`
+
+If the logs show CPU use instead, check that `OLLAMA_VULKAN=1` is set and that
+the app has the GPU permission.
+
 ## Check
 
 The upstream linter passes for this app:
