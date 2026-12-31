@@ -90,11 +90,24 @@ the app has the GPU permission.
 
 ## Tested on the WO4
 
-Ollama (WO4) 0.40.26 was tested on the PELADN WO4 (Ryzen 5 5600H, Vega 7,
-8 GB system RAM and 8 GB UMA VRAM). qwen3:4b (Q4_K_M) loaded all 37/37 layers
-on Vulkan0 (AMD Radeon Graphics, RADV RENOIR) with a 4096 token context and
-about 3 GB of GPU memory. Tests below ran at 4096 context; the app now sets
-3072.
+Ollama (WO4) 0.40.26 and 0.40.27 were tested on the PELADN WO4 (Ryzen 5
+5600H, Vega 7, 8 GB system RAM and 8 GB UMA VRAM). qwen3:4b (Q4_K_M) loaded
+all 37/37 layers on Vulkan0 (AMD Radeon Graphics, RADV RENOIR) with about
+3 GB of GPU memory. Version 0.40.27 uses a 3072 token context. The tests in
+"Live memory snapshot" and "Busy-apps stress test" ran at 4096 context before
+the change to 3072.
+
+### 0.40.27 at 3072 context
+
+Tested on Ollama (WO4) 0.40.27 with qwen3:4b:
+
+- A near-limit run sent 2934 prompt tokens and generated 64 tokens.
+- Ollama reported 3000 of 3072 tokens used. `truncated = 0`.
+- About 3.48 GiB of system RAM stayed free after the run.
+- GPU memory in use was about 2.9 GB (2.38 GB model + 432 MiB KV cache +
+  buffers). All 37/37 layers stayed on Vulkan0.
+- No out-of-memory errors and no CPU fallback in the logs.
+- Generation ran at 6.65 tokens per second, and the request finished in 34.8 s.
 
 ### Live memory snapshot
 
