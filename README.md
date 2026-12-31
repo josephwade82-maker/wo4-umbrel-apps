@@ -1,0 +1,56 @@
+# WO4 Umbrel Community App Store
+
+This repo is an Umbrel community app store with one app: `wo4-ollama`.
+It is a copy of the `ollama` app from
+https://github.com/getumbrel/umbrel-apps (commit `d2184ab`, Ollama 0.40.26)
+changed for the PELADN WO4.
+
+## What changed
+
+The WO4 has an AMD Ryzen 5 5600H with a Vega 7 iGPU. The BIOS splits the
+16 GB of RAM into 8 GB system RAM and 8 GB UMA VRAM.
+
+- New app ID `wo4-ollama` (the app ID must start with the store ID `wo4`).
+  The folder and the app name are `Ollama (WO4)`.
+- The GPU runs through Vulkan: `OLLAMA_VULKAN=1` and `OLLAMA_IGPU_ENABLE=1`.
+- Memory limits for the 8 GB / 8 GB split:
+  `OLLAMA_CONTEXT_LENGTH=4096`, `OLLAMA_MAX_LOADED_MODELS=1`,
+  `OLLAMA_NUM_PARALLEL=1`, `OLLAMA_KEEP_ALIVE=10m`.
+- `APP_HOST` and `exports.sh` use the new app ID and service name.
+- Manifest port `11435` instead of `11434`. The upstream linter rejects two
+  apps with the same manifest port, and this leaves room for the official
+  Ollama app. Other apps inside Umbrel still use
+  `http://wo4-ollama_ollama_1:11434`.
+- The entrypoint from the official app is removed; the Vulkan settings are
+  always on.
+
+## Hosted copy
+
+GitHub: https://github.com/josephwade82-maker/wo4-umbrel-apps
+
+To copy it to Forgejo, create an empty repo there and push:
+
+```sh
+cd wo4-umbrel-apps
+git remote add forgejo http://umbrel.local:3000/<your-user>/wo4-umbrel-apps.git
+git push forgejo main
+```
+
+## Add the store to Umbrel
+
+1. Open Umbrel.
+2. Go to App Store > Community App Stores (the three dots menu).
+3. Add the repository URL: `https://github.com/josephwade82-maker/wo4-umbrel-apps`.
+4. Open the WO4 App Store and install `Ollama (WO4)`.
+
+The store does not use the official Ollama app data. Download models again
+after you install it.
+
+## Check
+
+The upstream linter passes for this app:
+
+```sh
+# from a clone of getumbrel/umbrel-apps with npm ci done:
+node .tools/lint-apps.mjs wo4-ollama
+```
