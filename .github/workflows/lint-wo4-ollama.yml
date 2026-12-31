@@ -1,0 +1,91 @@
+name: Lint Ollama (WO4) app
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the store
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Check the app version went up
+        env:
+          BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          if [ -z "$BASE_SHA" ] || [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ]; then
+            echo "No base commit to compare. Skip the version check."
+            exit 0
+          fi
+          if git diff --quiet "$BASE_SHA" HEAD -- wo4-ollama/docker-compose.yml; then
+            echo "docker-compose.yml did not change. Skip the version check."
+            exit 0
+          fi
+          git show "$BASE_SHA:wo4-ollama/umbrel-app.yml" > /tmp/old-app.yml
+          node - /tmp/old-app.yml wo4-ollama/umbrel-app.yml <<'NODE'
+          const fs = require("node:fs");
+          const [oldFile, newFile] = process.argv.slice(2);
+          function readVersion(file) {
+            const text = fs.readFileSync(file, "utf8");
+            const match = text.match(/^version:\s*["']?([^"'\s]+)["']?\s*$/m);
+            if (!match) {
+              console.error(`Cannot find the version in ${file}.`);
+              process.exit(1);
+            }
+            return match[1];
+          }
+          function parts(version) {
+            if (!/^\d+(\.\d+){0,2}$/.test(version)) {
+              console.error(`Version "${version}" is not a number like 1.2.3.`);
+              process.exit(1);
+            }
+            return version.split(".").map(Number).concat(0, 0, 0).slice(0, 3);
+          }
+          const oldVersion = readVersion(oldFile);
+          const newVersion = readVersion(newFile);
+          const oldParts = parts(oldVersion);
+          const newParts = parts(newVersion);
+          const higher = newParts[0] > oldParts[0] ||
+            (newParts[0] === oldParts[0] && (newParts[1] > oldParts[1] ||
+              (newParts[1] === oldParts[1] && newParts[2] > oldParts[2])));
+          if (!higher) {
+            console.error(`docker-compose.yml changed, but the app version did not go up: ${oldVersion} -> ${newVersion}`);
+            process.exit(1);
+          }
+          console.log(`docker-compose.yml changed. App version went up: ${oldVersion} -> ${newVersion}`);
+          NODE
+
+      - name: Check out the upstream linter
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/getumbrel/umbrel-apps.git upstream
+          cd upstream
+          git sparse-checkout set --no-cone '/.tools/' '/package.json' '/package-lock.json' '/*/umbrel-app.yml' '/*/docker-compose.yml'
+
+      - name: Install linter dependencies
+        run: npm ci --ignore-scripts
+        working-directory: upstream
+
+      - name: Lint wo4-ollama
+        run: |
+          set -euo pipefail
+          cp -r wo4-ollama upstream/wo4-ollama
+          cd upstream
+          node .tools/lint-apps.mjs wo4-ollama
