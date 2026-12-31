@@ -172,6 +172,12 @@ about 6.9 tokens per second.
 With other apps busy, system RAM is the tight side. Because of this test, the
 app now sets `OLLAMA_CONTEXT_LENGTH=3072`.
 
+If other apps run and free RAM drops below about 1 GB, set a smaller context.
+In the app settings for Ollama (WO4), add the environment variable
+`OLLAMA_CONTEXT_LENGTH` with value `2048`, then restart the app. A smaller
+context uses less RAM and GPU memory. It also shortens the longest prompt the
+model can take.
+
 ## Check
 
 The upstream linter passes for this app:
